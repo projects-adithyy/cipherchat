@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="color-scheme" content="light dark">
+  <title>Cipher</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <main id="lobby" class="lobby">
+    <div class="panel">
+      <h1>Private by design.</h1>
+      <p class="lede">Messages are encrypted on your device. Only people with the session code can read them.</p>
+
+      <input id="name" class="field" maxlength="32" placeholder="Your name" aria-label="Your name" autocomplete="nickname">
+      <button id="create" class="button primary" type="button">Create a session</button>
+
+      <div class="divider"><span>or join one</span></div>
+
+      <form id="join-form">
+        <input id="code" class="field mono" maxlength="40" placeholder="XXXX-XXXX-XXXX-XXXX-XXXX" aria-label="Session code" autocomplete="off" autocapitalize="characters" spellcheck="false">
+        <button id="join" class="button" type="submit">Join</button>
+      </form>
+
+      <label class="remember"><input id="remember" type="checkbox" checked> Keep me signed in on this device</label>
+      <p id="error" class="error" role="alert"></p>
+    </div>
+  </main>
+
+  <section id="chat" class="chat" hidden>
+    <header>
+      <button id="leave" class="link" type="button">Leave</button>
+      <div class="title">
+        <strong>Cipher</strong>
+        <span id="status" role="status">End-to-end encrypted</span>
+      </div>
+      <button id="invite" class="link" type="button">Invite</button>
+    </header>
+
+    <div class="thread">
+      <p id="empty" class="empty">No messages yet.<br>Tap Invite to share the session code.</p>
+      <ol id="messages" aria-live="polite"></ol>
+    </div>
+
+    <footer>
+      <p id="notice" class="error" role="alert"></p>
+      <form id="composer">
+        <textarea id="text" rows="1" maxlength="2000" placeholder="Message" aria-label="Message"></textarea>
+        <button id="send" type="submit" aria-label="Send" disabled>
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </form>
+    </footer>
+  </section>
+
+  <dialog id="sheet" aria-labelledby="sheet-title">
+    <h2 id="sheet-title">Session code</h2>
+    <p>Anyone with this code can read and send messages. Share it privately. If you lose it, it cannot be recovered.</p>
+    <output id="code-value" class="mono"></output>
+    <button id="copy-code" class="button primary" type="button">Copy code</button>
+    <button id="copy-link" class="button" type="button">Copy invite link</button>
+    <button id="done" class="link" type="button">Done</button>
+  </dialog>
+</body>
+</html>
